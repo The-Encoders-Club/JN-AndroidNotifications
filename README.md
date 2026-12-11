@@ -1,7 +1,5 @@
 # Android Notifications
 
-*[Leer en español](README.es.md)*
-
 The Android notifications submod adapted for the Android port of **Just Natsuki (JN)** (originally based on [MAS-AndroidNotifications](https://github.com/The-Encoders-Club/MAS-AndroidNotifications) by The Encoders Club).
 
 Natsuki sends you notifications on your phone (with her tsundere personality across all **9 affinity tiers**: `ruined`, `broken`, `distressed`, `upset`, `normal`, `happy`, `affectionate`, `enamored`, and `love`) when:
