@@ -3,6 +3,9 @@
 
 translate spanish strings:
 
+    old "Natsuki sends you messages after you say goodbye and on special days. You can reply to some of them right from the notification. She can also react when you open certain apps while the game is in a floating window or picture-in-picture mode."
+    new "Natsuki te envía mensajes después de despedirte y en fechas especiales. Puedes responder a algunos de ellos desde la propia notificación. También puede reaccionar cuando abres ciertas apps mientras juegas en una ventana flotante o en modo imagen en imagen."
+
     # UI / Menú de configuración
     old "Android Notifications"
     new "Notificaciones de Android"

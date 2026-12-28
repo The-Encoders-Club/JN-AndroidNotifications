@@ -7,6 +7,23 @@
 # Settings are saved in config.json, next to this file.
 # Messages are in android_notifications_messages.rpy.
 
+init -990 python:
+    if hasattr(store, "jn_submod_utils"):
+        store.jn_submod_utils.Submod(
+            author="The Encoders Club",
+            name="Android Notifications",
+            description=_("Natsuki sends you messages after you say goodbye and on special days. You can reply to some of them right from the notification. She can also react when you open certain apps while the game is in a floating window or picture-in-picture mode."),
+            version="1.0.0"
+        )
+
+init -989 python:
+    if hasattr(store, "sup_utils"):
+        store.sup_utils.SubmodUpdater(
+            submod="Android Notifications",
+            user_name="The-Encoders-Club",
+            repository_name="JN-AndroidNotifications"
+        )
+
 init -5 python in android_notifs:
     import calendar
     import datetime
