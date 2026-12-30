@@ -13,7 +13,8 @@ init -990 python:
             author="The Encoders Club",
             name="Android Notifications",
             description=_("Natsuki sends you messages after you say goodbye and on special days. You can reply to some of them right from the notification. She can also react when you open certain apps while the game is in a floating window or picture-in-picture mode."),
-            version="1.0.0"
+            version="1.0.0",
+            settings_pane="android_notifs_settings_pane"
         )
 
 init -989 python:
@@ -348,86 +349,86 @@ init -5 python in android_notifs:
         return min(candidates) if candidates else None
 
     #START: Registration
-    # (farewell label, messages category, delay setting, image, alarm, is_interactive)
+    # (farewell label, messages category, delay setting, alarm, is_interactive)
     TIMED_FAREWELLS = [
-        ("farewell_option_school", "school", "school_minutes", "natsuki_bored", True, False),
-        ("farewell_option_studying", "studying", "studying_minutes", "natsuki_bored", True, True),
-        ("farewell_option_work", "work", "work_minutes", "natsuki_wink", True, False),
-        ("farewell_option_going_out", "going_out", "going_out_minutes", "natsuki_normal", False, False),
+        ("farewell_option_school", "school", "school_minutes", True, False),
+        ("farewell_option_studying", "studying", "studying_minutes", True, True),
+        ("farewell_option_work", "work", "work_minutes", True, False),
+        ("farewell_option_going_out", "going_out", "going_out_minutes", False, False),
     ]
 
-    # (farewell label, messages category, image, is_interactive)
+    # (farewell label, messages category, is_interactive)
     GENERIC_FAREWELLS = [
-        ("farewell_option_chores", "chores", "natsuki_angry", True),
-        ("farewell_option_play", "play_game", "natsuki_embarrassed", True),
-        ("farewell_option_misc_activity", "misc_activity", "natsuki_normal", True),
-        ("farewell_first_time", "generic_quit", "natsuki_normal", True),
-        ("farewell_force_quit", "generic_quit", "natsuki_angry", True),
-        ("farewell_love_you_mean_the_world_to_me", "generic_quit", "natsuki_blushing", True),
-        ("farewell_love_dont_like_saying_goodbye", "generic_quit", "natsuki_blushing", True),
-        ("farewell_love_counting_on_you", "generic_quit", "natsuki_wink", True),
-        ("farewell_love_do_your_best", "generic_quit", "natsuki_wink", True),
-        ("farewell_love_rooting_for_you", "generic_quit", "natsuki_wink", True),
-        ("farewell_love_me_to_deal_with", "generic_quit", "natsuki_blushing", True),
-        ("farewell_love_wish_you_could_stay_forever", "generic_quit", "natsuki_blushing", True),
-        ("farewell_love_that_time_again", "generic_quit", "natsuki_normal", True),
-        ("farewell_love_stranger", "generic_quit", "natsuki_wink", True),
-        ("farewell_affectionate_enamored_was_having_fun", "generic_quit", "natsuki_embarrassed", True),
-        ("farewell_affectionate_enamored_waiting_for_you", "generic_quit", "natsuki_blushing", True),
-        ("farewell_affectionate_enamored_ill_be_okay", "generic_quit", "natsuki_normal", True),
-        ("farewell_affectionate_enamored_dont_make_me_find_you", "generic_quit", "natsuki_wink", True),
-        ("farewell_affectionate_enamored_take_care_for_both", "generic_quit", "natsuki_normal", True),
-        ("farewell_affectionate_enamored_enjoy_our_time_together", "generic_quit", "natsuki_blushing", True),
-        ("farewell_affectionate_enamored_see_me_soon", "generic_quit", "natsuki_normal", True),
-        ("farewell_affectionate_enamored_making_it_up", "generic_quit", "natsuki_wink", True),
-        ("farewell_affectionate_enamored_stranger", "generic_quit", "natsuki_wink", True),
-        ("farewell_happy_affectionate_going_now", "generic_quit", "natsuki_normal", True),
-        ("farewell_happy_affectionate_heading_off", "generic_quit", "natsuki_normal", True),
-        ("farewell_happy_affectionate_stay_safe", "generic_quit", "natsuki_normal", True),
-        ("farewell_happy_affectionate_take_care", "generic_quit", "natsuki_normal", True),
-        ("farewell_happy_affectionate_see_me_soon", "generic_quit", "natsuki_wink", True),
-        ("farewell_happy_affectionate_catch_you_later", "generic_quit", "natsuki_wink", True),
-        ("farewell_happy_affectionate_stranger", "generic_quit", "natsuki_wink", True),
-        ("farewell_normal_happy_see_you_later", "generic_quit", "natsuki_normal", True),
-        ("farewell_normal_happy_later", "generic_quit", "natsuki_normal", True),
-        ("farewell_normal_happy_goodbye", "generic_quit", "natsuki_normal", True),
-        ("farewell_normal_happy_kay", "generic_quit", "natsuki_normal", True),
-        ("farewell_normal_happy_see_ya", "generic_quit", "natsuki_wink", True),
-        ("farewell_normal_happy_oh_right", "generic_quit", "natsuki_bored", True),
-        ("farewell_normal_happy_stranger", "generic_quit", "natsuki_normal", True),
-        ("farewell_upset_distressed_bye", "generic_quit", "natsuki_bored", False),
-        ("farewell_upset_distressed_later", "generic_quit", "natsuki_bored", False),
-        ("farewell_upset_distressed_kay", "generic_quit", "natsuki_bored", False),
-        ("farewell_upset_distressed_goodbye", "generic_quit", "natsuki_angry", False),
-        ("farewell_upset_distressed_see_you_around", "generic_quit", "natsuki_bored", False),
-        ("farewell_upset_distressed_yeah_bye", "generic_quit", "natsuki_angry", False),
-        ("farewell_broken_ruined_yeah", "generic_quit", "natsuki_sad", False),
-        ("farewell_broken_ruined_yep", "generic_quit", "natsuki_sad", False),
-        ("farewell_broken_ruined_uh_huh", "generic_quit", "natsuki_sad", False),
-        ("farewell_broken_ruined_nothing_to_say", "generic_quit", "natsuki_sad", False),
-        ("farewell_broken_ruined_kay", "generic_quit", "natsuki_angry", False),
-        ("farewell_broken_ruined_good", "generic_quit", "natsuki_angry", False),
-        ("farewell_broken_ruined_door_hit_you", "generic_quit", "natsuki_angry", False),
-        ("farewell_short_session_ask", "generic_quit", "natsuki_angry", True),
-        ("farewell_short_session_ask_alt", "generic_quit", "natsuki_bored", True),
-        ("farewell_fake_confidence_ask", "generic_quit", "natsuki_embarrassed", True),
-        ("farewell_pleading_ask", "generic_quit", "natsuki_sad", True),
-        ("farewell_gentle_ask", "generic_quit", "natsuki_blushing", True),
-        ("farewell_early_morning_going_this_early", "generic_quit", "natsuki_rousing", True),
-        ("farewell_morning_heading_off", "generic_quit", "natsuki_normal", True),
-        ("farewell_afternoon_come_visit_soon", "generic_quit", "natsuki_normal", True),
-        ("farewell_evening_good_evening", "generic_quit", "natsuki_normal", True),
+        ("farewell_option_chores", "chores", True),
+        ("farewell_option_play", "play_game", True),
+        ("farewell_option_misc_activity", "misc_activity", True),
+        ("farewell_first_time", "generic_quit", True),
+        ("farewell_force_quit", "generic_quit", True),
+        ("farewell_love_you_mean_the_world_to_me", "generic_quit", True),
+        ("farewell_love_dont_like_saying_goodbye", "generic_quit", True),
+        ("farewell_love_counting_on_you", "generic_quit", True),
+        ("farewell_love_do_your_best", "generic_quit", True),
+        ("farewell_love_rooting_for_you", "generic_quit", True),
+        ("farewell_love_me_to_deal_with", "generic_quit", True),
+        ("farewell_love_wish_you_could_stay_forever", "generic_quit", True),
+        ("farewell_love_that_time_again", "generic_quit", True),
+        ("farewell_love_stranger", "generic_quit", True),
+        ("farewell_affectionate_enamored_was_having_fun", "generic_quit", True),
+        ("farewell_affectionate_enamored_waiting_for_you", "generic_quit", True),
+        ("farewell_affectionate_enamored_ill_be_okay", "generic_quit", True),
+        ("farewell_affectionate_enamored_dont_make_me_find_you", "generic_quit", True),
+        ("farewell_affectionate_enamored_take_care_for_both", "generic_quit", True),
+        ("farewell_affectionate_enamored_enjoy_our_time_together", "generic_quit", True),
+        ("farewell_affectionate_enamored_see_me_soon", "generic_quit", True),
+        ("farewell_affectionate_enamored_making_it_up", "generic_quit", True),
+        ("farewell_affectionate_enamored_stranger", "generic_quit", True),
+        ("farewell_happy_affectionate_going_now", "generic_quit", True),
+        ("farewell_happy_affectionate_heading_off", "generic_quit", True),
+        ("farewell_happy_affectionate_stay_safe", "generic_quit", True),
+        ("farewell_happy_affectionate_take_care", "generic_quit", True),
+        ("farewell_happy_affectionate_see_me_soon", "generic_quit", True),
+        ("farewell_happy_affectionate_catch_you_later", "generic_quit", True),
+        ("farewell_happy_affectionate_stranger", "generic_quit", True),
+        ("farewell_normal_happy_see_you_later", "generic_quit", True),
+        ("farewell_normal_happy_later", "generic_quit", True),
+        ("farewell_normal_happy_goodbye", "generic_quit", True),
+        ("farewell_normal_happy_kay", "generic_quit", True),
+        ("farewell_normal_happy_see_ya", "generic_quit", True),
+        ("farewell_normal_happy_oh_right", "generic_quit", True),
+        ("farewell_normal_happy_stranger", "generic_quit", True),
+        ("farewell_upset_distressed_bye", "generic_quit", False),
+        ("farewell_upset_distressed_later", "generic_quit", False),
+        ("farewell_upset_distressed_kay", "generic_quit", False),
+        ("farewell_upset_distressed_goodbye", "generic_quit", False),
+        ("farewell_upset_distressed_see_you_around", "generic_quit", False),
+        ("farewell_upset_distressed_yeah_bye", "generic_quit", False),
+        ("farewell_broken_ruined_yeah", "generic_quit", False),
+        ("farewell_broken_ruined_yep", "generic_quit", False),
+        ("farewell_broken_ruined_uh_huh", "generic_quit", False),
+        ("farewell_broken_ruined_nothing_to_say", "generic_quit", False),
+        ("farewell_broken_ruined_kay", "generic_quit", False),
+        ("farewell_broken_ruined_good", "generic_quit", False),
+        ("farewell_broken_ruined_door_hit_you", "generic_quit", False),
+        ("farewell_short_session_ask", "generic_quit", True),
+        ("farewell_short_session_ask_alt", "generic_quit", True),
+        ("farewell_fake_confidence_ask", "generic_quit", True),
+        ("farewell_pleading_ask", "generic_quit", True),
+        ("farewell_gentle_ask", "generic_quit", True),
+        ("farewell_early_morning_going_this_early", "generic_quit", True),
+        ("farewell_morning_heading_off", "generic_quit", True),
+        ("farewell_afternoon_come_visit_soon", "generic_quit", True),
+        ("farewell_evening_good_evening", "generic_quit", True),
     ]
 
-    # (holiday id, messages category, month, day, hour, minute, image)
+    # (holiday id, messages category, month, day, hour, minute)
     FIXED_HOLIDAYS = [
-        ("christmas_eve", "holiday_christmas_eve", 12, 24, 18, 0, "natsuki_blushing"),
-        ("christmas", "holiday_christmas", 12, 25, 0, 0, "natsuki_normal"),
-        ("new_years_eve", "holiday_new_years_eve", 12, 31, 21, 0, "natsuki_rousing"),
-        ("newyear", "holiday_newyear", 1, 1, 0, 0, "natsuki_normal"),
-        ("valentines", "holiday_valentines", 2, 14, 9, 0, "natsuki_blushing"),
-        ("natsuki_birthday", "holiday_natsuki_birthday", 7, 30, 0, 0, "natsuki_wink"),
-        ("halloween", "holiday_halloween", 10, 31, 6, 30, "natsuki_normal"),
+        ("christmas_eve", "holiday_christmas_eve", 12, 24, 18, 0),
+        ("christmas", "holiday_christmas", 12, 25, 0, 0),
+        ("new_years_eve", "holiday_new_years_eve", 12, 31, 21, 0),
+        ("newyear", "holiday_newyear", 1, 1, 0, 0),
+        ("valentines", "holiday_valentines", 2, 14, 9, 0),
+        ("natsuki_birthday", "holiday_natsuki_birthday", 7, 30, 0, 0),
+        ("halloween", "holiday_halloween", 10, 31, 6, 30),
     ]
 
     HOLIDAY_ID_PREFIX = "android_notifs_"
@@ -442,15 +443,6 @@ init -5 python in android_notifs:
             HOLIDAY_ID_PREFIX + "anniversary",
             HOLIDAY_ID_PREFIX + "test",
         ]
-
-    def _testHolidayDT():
-        """
-        Gets when the test holiday is shown (test mode only).
-        """
-        return datetime.datetime.now() + datetime.timedelta(minutes=TEST_HOLIDAY_MINUTES)
-
-    # Minutes until the test holiday (test mode only)
-    TEST_HOLIDAY_MINUTES = 10
 
     def _isSupported():
         """
@@ -471,6 +463,32 @@ init -5 python in android_notifs:
         if _isSupported():
             store.jn_notifications.onGameOpen()
 
+    def _pickWithAvatar(registry, key, source):
+        # JN calls this just before scheduling. Keep the chosen image and
+        # template together and let JN handle translation and substitutions.
+        def pick():
+            import random
+            groups = source() if callable(source) else source
+            options = groups.get(store.jn_notifications.getAffinityKey()) or groups.get("normal")
+            if not options:
+                return []
+            avatar, template = random.choice(options)
+            registry[key].image_path = getImage(avatar)
+            return [template]
+        return pick
+
+    def _registerFarewell(label, source, delay, **kwargs):
+        api = store.jn_notifications
+        api.registerFarewellNotification(
+            label, _pickWithAvatar(api.farewell_notifications, label, source), delay, **kwargs
+        )
+
+    def _registerHoliday(event_id, source, **kwargs):
+        api = store.jn_notifications
+        api.registerHolidayNotification(
+            event_id, _pickWithAvatar(api.holiday_notifications, event_id, source), **kwargs
+        )
+
     def registerNotifs():
         """
         Registers all farewell and holiday notifications of this submod using current settings.
@@ -481,51 +499,46 @@ init -5 python in android_notifs:
         followups = FOLLOWUPS if config["followups_enabled"] else None
         followup_delay = config["followup_seconds"]
 
-        for label, category, delay_key, image, alarm, is_interactive in TIMED_FAREWELLS:
-            store.jn_notifications.registerFarewellNotification(
+        for label, category, delay_key, alarm, is_interactive in TIMED_FAREWELLS:
+            _registerFarewell(
                 label,
                 _farewellMessages(category),
                 _delaySeconds(delay_key),
                 is_interactive=is_interactive,
-                image_path=getImage(image),
                 followup_messages=followups if is_interactive else None,
                 followup_delay_seconds=followup_delay if is_interactive else 0,
                 alarm=alarm
             )
 
-        store.jn_notifications.registerFarewellNotification(
+        _registerFarewell(
             "farewell_option_eat",
             _foodMessages,
             _delaySeconds("eat_minutes"),
-            image_path=getImage("natsuki_normal")
         )
 
         for label in ("farewell_option_sleep", "farewell_night_good_night"):
-            store.jn_notifications.registerFarewellNotification(
+            _registerFarewell(
                 label,
                 _farewellMessages("sleep", valentines=False),
                 _secondsUntilWakeUp,
-                image_path=getImage("natsuki_rousing"),
                 alarm=True
             )
 
-        store.jn_notifications.registerFarewellNotification(
+        _registerFarewell(
             "farewell_option_extended_leave",
             _farewellMessages("extended_leave"),
             _extendedLeaveSeconds,
             is_interactive=True,
-            image_path=getImage("natsuki_sad"),
             followup_messages=followups,
             followup_delay_seconds=followup_delay
         )
 
-        for label, category, image, is_interactive in GENERIC_FAREWELLS:
-            store.jn_notifications.registerFarewellNotification(
+        for label, category, is_interactive in GENERIC_FAREWELLS:
+            _registerFarewell(
                 label,
                 _farewellMessages(category),
                 _delaySeconds("interactive_minutes"),
                 is_interactive=is_interactive,
-                image_path=getImage(image),
                 followup_messages=followups if is_interactive else None,
                 followup_delay_seconds=followup_delay if is_interactive else 0
             )
@@ -535,65 +548,52 @@ init -5 python in android_notifs:
                 store.jn_notifications.unregisterHolidayNotification(holiday_id)
             return
 
-        for holiday_id, category, month, day, hour, minute, image in FIXED_HOLIDAYS:
-            store.jn_notifications.registerHolidayNotification(
+        for holiday_id, category, month, day, hour, minute in FIXED_HOLIDAYS:
+            _registerHoliday(
                 HOLIDAY_ID_PREFIX + holiday_id,
                 MESSAGES[category],
                 month=month,
                 day=day,
                 hour=hour,
                 minute=minute,
-                image_path=getImage(image),
                 alarm=True
             )
 
-        store.jn_notifications.registerHolidayNotification(
+        _registerHoliday(
             HOLIDAY_ID_PREFIX + "easter",
             MESSAGES["holiday_easter"],
             date_func=_nextEaster,
             hour=9,
             minute=0,
-            image_path=getImage("natsuki_wink"),
             alarm=True
         )
 
-        store.jn_notifications.registerHolidayNotification(
+        _registerHoliday(
             HOLIDAY_ID_PREFIX + "player_birthday",
             MESSAGES["holiday_player_birthday"],
             date_func=_nextPlayerBday,
             hour=0,
             minute=0,
-            image_path=getImage("natsuki_wink"),
             alarm=True
         )
 
-        store.jn_notifications.registerHolidayNotification(
+        _registerHoliday(
             HOLIDAY_ID_PREFIX + "anniversary",
             MESSAGES["holiday_anniversary"],
             date_func=_nextAnniversary,
             hour=6,
             minute=30,
-            image_path=getImage("natsuki_blushing"),
             alarm=True
         )
 
-        # Test holiday, so scheduled notifications can be verified without waiting for a real date
-        if config["test_mode"]:
-            store.jn_notifications.registerHolidayNotification(
-                HOLIDAY_ID_PREFIX + "test",
-                MESSAGES["holiday_natsuki_birthday"],
-                date_func=_testHolidayDT,
-                image_path=getImage("natsuki_wink"),
-                alarm=True,
-                allow_today=True
-            )
-        else:
-            store.jn_notifications.unregisterHolidayNotification(HOLIDAY_ID_PREFIX + "test")
+        # Retire the synthetic alarm from older test builds.
+        store.jn_notifications.unregisterHolidayNotification(HOLIDAY_ID_PREFIX + "test")
 
-    #START: Extra Android app reactions (apps JN doesn't detect by default)
+    #START: Extra Android app reactions (apps without native reaction messages)
     EXTRA_APP_COOLDOWN_SECONDS = 900
 
     EXTRA_APP_PACKAGES = [
+        ("monika_after_story", ("com.tec.monikaafterstory",)),
         ("tiktok", ("com.zhiliaoapp.musically", "com.ss.android.ugc.trill")),
         ("youtubemusic", ("com.google.android.apps.youtube.music",)),
         ("facebook", ("com.facebook.katana", "com.facebook.lite")),
@@ -602,16 +602,6 @@ init -5 python in android_notifs:
         ("telegram", ("org.telegram.messenger",)),
         ("whatsapp", ("com.whatsapp", "com.whatsapp.w4b")),
     ]
-
-    APP_AVATARS = {
-        "tiktok": "natsuki_bored",
-        "youtubemusic": "natsuki_normal",
-        "facebook": "natsuki_bored",
-        "messenger": "natsuki_angry",
-        "applemusic": "natsuki_normal",
-        "telegram": "natsuki_wink",
-        "whatsapp": "natsuki_angry",
-    }
 
     _last_extra_app = None
     _last_app_notified_at = {}
@@ -669,12 +659,22 @@ init -5 python in android_notifs:
         if not messages:
             return
 
-        message = store.jn_notifications.pickMessage(messages)
+        interactive = app_id == "monika_after_story"
+        import random
+        avatar, template = random.choice(messages)
+        message = store.jn_notifications.substitute(template)
+
         if not message:
             return
 
-        avatar = APP_AVATARS.get(app_id, "natsuki_normal")
-        if store.jn_notifications.display(message, image_path=getImage(avatar)):
+        followups = FOLLOWUPS if interactive and config["followups_enabled"] else None
+        if store.jn_notifications.display(
+            message,
+            image_path=getImage(avatar),
+            is_interactive=interactive,
+            followup_messages=followups,
+            followup_delay_seconds=config["followup_seconds"] if followups else 0
+        ):
             _last_app_notified_at[app_id] = now
 
     #START: Extras menu integration
@@ -704,20 +704,30 @@ init 5 python in android_notifs:
         "store.android_notifs.checkExtraAppActivity()"
     )
 
-#START: Settings UI (opened from Extras -> Android Notifications)
+#START: Settings UI
+screen android_notifs_settings_pane():
+    textbutton _("Settings{#android_notifs}"):
+        style "check_button"
+        text_style "check_button_text"
+        foreground None
+        action Show("android_notifs_config", from_submods=True)
+
+
 label android_notifs_settings_menu:
     call screen android_notifs_config
     $ Natsuki.setInConversation(False)
     jump ch30_loop
 
-screen android_notifs_config():
+screen android_notifs_config(from_submods=False):
+    # Extras calls this screen, while the Submods menu shows it as an overlay.
+    $ close_action = Hide("android_notifs_config") if from_submods else Return()
     modal True
     zorder 200
 
     style_prefix "confirm"
     add "gui/overlay/confirm.png"
 
-    key "game_menu" action Return()
+    key "game_menu" action close_action
 
     frame:
         xmaximum 920
@@ -770,6 +780,13 @@ screen android_notifs_config():
                             selected store.android_notifs.config["app_reactions_enabled"] and store.android_notifs._isSupported()
                             sensitive store.android_notifs._isSupported()
 
+                    if renpy.android and hasattr(store, "jn_activity") and hasattr(store.jn_activity, "openUsageAccessSettings"):
+                        textbutton _("Permissions{#android_notifs}"):
+                            style "check_button"
+                            text_style "check_button_text"
+                            foreground None
+                            action Function(store.jn_activity.openUsageAccessSettings)
+
                     null height 5
                     text _("Notification time after each farewell:") style "confirm_prompt_text" text_align 0.0
 
@@ -781,7 +798,7 @@ screen android_notifs_config():
 
             null height 8
             textbutton _("Close"):
-                action Return()
+                action close_action
                 xalign 0.5
 
 screen android_notifs_time_setting(setting_key, setting_label):

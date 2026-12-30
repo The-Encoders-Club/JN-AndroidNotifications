@@ -3,10 +3,19 @@
 
 translate spanish strings:
 
+    old "Reply|Write your reply..."
+    new "Responder|Escribe tu respuesta..."
+
     old "Natsuki sends you messages after you say goodbye and on special days. You can reply to some of them right from the notification. She can also react when you open certain apps while the game is in a floating window or picture-in-picture mode."
     new "Natsuki te envía mensajes después de despedirte y en fechas especiales. Puedes responder a algunos de ellos desde la propia notificación. También puede reaccionar cuando abres ciertas apps mientras juegas en una ventana flotante o en modo imagen en imagen."
 
     # UI / Menú de configuración
+    old "Settings{#android_notifs}"
+    new "Configuración"
+
+    old "Permissions{#android_notifs}"
+    new "Permisos"
+
     old "Android Notifications"
     new "Notificaciones de Android"
 
@@ -2755,6 +2764,22 @@ translate spanish strings:
 
     old "Reply real quick and come back to me, alright, [player]? [happy_emote]"
     new "Responde rapidito y vuelve conmigo, ¿sí, [player]? [happy_emote]"
+
+    # Monika After Story
+    old "Oh, Monika's here too? And here I thought it'd just be the two of us today, [player]..."
+    new "Ah, ¿Monika también está aquí? Y yo que pensé que hoy seríamos solo tú y yo, [player]..."
+
+    old "Monika's spending time with you again?... Do you smile like that when you read my poems, too?"
+    new "¿Monika está pasando tiempo contigo otra vez?... ¿También sonríes así cuando lees mis poemas?"
+
+    old "So Monika gets the whole screen and I get this tiny window? Uh-huh. I see how it is. [tease_emote]"
+    new "¿A Monika le das toda la pantalla y a mí esta ventanita? Ajá, ya veo cómo es la cosa. [tease_emote]"
+
+    old "You already told Monika about your day? Hey, I asked first! [angry_emote]"
+    new "¿Ya le contaste a Monika cómo te fue hoy? ¡Oye, yo te pregunté primero! [angry_emote]"
+
+    old "J-Jealous? Oh, please!... So what do you two do all that time, anyway? [confused_emote]"
+    new "¿C-Celosa? ¡Por favor!... Y a todo esto, ¿qué tanto hacen ustedes dos? [confused_emote]"
 
     # Follow-ups after replying
     old "W-Wait, you actually texted back?! N-Not that I was staring at my phone waiting!"

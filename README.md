@@ -5,7 +5,7 @@ The Android notifications submod adapted for the Android port of **Just Natsuki 
 Natsuki sends you notifications on your phone (with her tsundere personality across all **9 affinity tiers**: `ruined`, `broken`, `distressed`, `upset`, `normal`, `happy`, `affectionate`, `enamored`, and `love`) when:
 - you say goodbye to her (going to class, studying, work, going out, eating, sleeping, chores, playing games, taking an extended leave, or generic farewells) and you take a while to come back,
 - a special date arrives (Christmas Eve, Christmas, New Year's Eve, New Year, Valentine's Day, Easter, Halloween, Natsuki's birthday on July 30, your birthday, and anniversaries/milestones),
-- you open extra apps that Just Natsuki does not detect natively (**TikTok**, **YouTube Music**, **Facebook**, **Messenger**, **Apple Music**, **Telegram**, and **WhatsApp**) while the game is in picture-in-picture mode or a floating window (`Affectionate+`).
+- you open **Monika After Story**, **TikTok**, **YouTube Music**, **Facebook**, **Messenger**, **Apple Music**, **Telegram**, or **WhatsApp** while the game is in picture-in-picture mode or a floating window (`Affectionate+`).
 
 **It only does something in an Android build of Just Natsuki with `jn_notifications` support** (from the `android` branch). On PC — or on builds where `jn_notifications` is not included yet (such as the base `spanish` branch without `android` merged) — the submod installs cleanly and stays quiet: the settings window shows a note and its controls are disabled.
 
@@ -16,7 +16,7 @@ Natsuki sends you notifications on your phone (with her tsundere personality acr
 - An Android build of Just Natsuki that includes the core notification framework (`jn_notifications.registerFarewellNotification`, `jn_notifications.registerHolidayNotification`, and `jn_notifications.display`), `jn_plugins`, and `jn_activity`.
 - The notifications permission for the app.
   - For scheduled farewell and holiday notifications to trigger, keep **Reminders** (`_jn_notify_scheduled`) enabled in Just Natsuki's **Preferences -> Notifications**.
-  - For background app reactions, also enable **Activities** (`_jn_notify_activity`) in Just Natsuki's **Preferences -> Notifications** and grant usage access permission when prompted by the app.
+  - For background app reactions, also enable **Activities** (`_jn_notify_activity`) in Just Natsuki's **Preferences -> Notifications** and tap **Permissions** in Android Notifications settings to grant usage access.
 
 ---
 
@@ -54,7 +54,7 @@ The first time it runs, the submod creates a `config.json` file in its folder wi
 
 ## Settings
 
-Every timing and toggle is chosen in the game under **Extras -> Android Notifications**. Default values:
+Open **Extras -> Android Notifications** or, with Submod Updater Plugin installed, **Submods -> Android Notifications -> Settings**. On Android, **Permissions** opens the system usage access settings. Default values:
 
 | Setting | Key in `config.json` | Default | Options |
 |---|---|---|---|
@@ -78,8 +78,9 @@ If you set `"test_mode": true` in `config.json`:
 - minute-based delays count in seconds instead of minutes,
 - wake-up delay (`farewell_option_sleep`, `farewell_night_good_night`) becomes `60` seconds,
 - extended leave delay (`farewell_option_extended_leave`) becomes `120` seconds,
-- extra app cooldown (normally 15 minutes per app) is bypassed,
-- a test holiday (`android_notifs_test`) is scheduled `10` minutes from now.
+- extra app cooldown (normally 15 minutes per app) is bypassed.
+
+Holiday reminders keep their real dates in both modes.
 
 It is not shown in the in-game settings screen. **Leave `"test_mode": false` (or remove the edit) for normal use.**
 
@@ -92,7 +93,7 @@ It is not shown in the in-game settings screen. **Leave `"test_mode": false` (or
 - Low-affinity generic farewells (`farewell_upset_distressed_*` and `farewell_broken_ruined_*`) are deliberately non-interactive to fit Natsuki's guarded/upset mood at those tiers.
 - Extended leave (`farewell_option_extended_leave`) schedules a 24-hour check-in ping (`120` seconds in `test_mode`).
 - `alarm=True` is enabled for long absences (class, studying, work, sleep) and special dates so aggressive battery savers (such as MIUI) do not silence notifications while the screen is off.
-- The 7 extra app reactions run through `jn_plugins.registerTimeCheckAction` every minute (outside core `jn_activity.ACTIVITY_MANAGER`, avoiding overlaps with JN's native Discord, Spotify, Steam, YouTube, and Instagram reactions) with a 15-minute cooldown per app.
+- The submod checks for these eight apps every minute through `jn_plugins.registerTimeCheckAction`, with a 15-minute cooldown per app. JN already recognizes Monika After Story (`com.tec.monikaafterstory`). This submod supplies its notification messages.
 - The preferences of this submod are stored in `config.json` rather than `persistent`.
 - When an avatar portrait in `notif/` (`natsuki_normal`, `natsuki_angry`, `natsuki_blushing`, `natsuki_bored`, `natsuki_embarrassed`, `natsuki_rousing`, `natsuki_sad`, `natsuki_wink`) is missing or unreadable, JN falls back cleanly to the app icon.
 
