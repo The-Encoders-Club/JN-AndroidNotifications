@@ -1,117 +1,155 @@
-# Android Notifications
+<div align="center">
 
-The Android notifications submod adapted for the Android port of **Just Natsuki (JN)** (originally based on [MAS-AndroidNotifications](https://github.com/The-Encoders-Club/MAS-AndroidNotifications) by The Encoders Club).
+# 🔔 Android Notifications
 
-Natsuki sends you notifications on your phone (with her tsundere personality across all **9 affinity tiers**: `ruined`, `broken`, `distressed`, `upset`, `normal`, `happy`, `affectionate`, `enamored`, and `love`) when:
-- you say goodbye to her (going to class, studying, work, going out, eating, sleeping, chores, playing games, taking an extended leave, or generic farewells) and you take a while to come back,
-- a special date arrives (Christmas Eve, Christmas, New Year's Eve, New Year, Valentine's Day, Easter, Halloween, Natsuki's birthday on July 30, your birthday, and anniversaries/milestones),
-- you open **Monika After Story**, **TikTok**, **YouTube Music**, **Facebook**, **Messenger**, **Apple Music**, **Telegram**, or **WhatsApp** while the game is in picture-in-picture mode or a floating window (`Affectionate+`).
+**Just Natsuki · v1.0.0**
 
-**It only does something in an Android build of Just Natsuki with `jn_notifications` support** (from the `android` branch). On PC — or on builds where `jn_notifications` is not included yet (such as the base `spanish` branch without `android` merged) — the submod installs cleanly and stays quiet: the settings window shows a note and its controls are disabled.
+<img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
+<img src="https://img.shields.io/badge/Engine-Ren%27Py_6.99-ff6699?style=flat-square" alt="Ren'Py 6.99">
+<img src="https://img.shields.io/badge/Type-Submod-bb5599?style=flat-square" alt="Submod">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square&logo=github" alt="GPL-3.0"></a>
 
----
+### [📦 Download ZIP · Descargar ZIP][zip]
 
-## Requirements
+[<img src="docs/flags/us.svg" width="24" alt=""> English](#english)　·　[<img src="docs/flags/es.svg" width="24" alt=""> Español](#español)　·　[💬 Discord][discord]
 
-- An Android build of Just Natsuki that includes the core notification framework (`jn_notifications.registerFarewellNotification`, `jn_notifications.registerHolidayNotification`, and `jn_notifications.display`), `jn_plugins`, and `jn_activity`.
-- The notifications permission for the app.
-  - For scheduled farewell and holiday notifications to trigger, keep **Reminders** (`_jn_notify_scheduled`) enabled in Just Natsuki's **Preferences -> Notifications**.
-  - For background app reactions, also enable **Activities** (`_jn_notify_activity`) in Just Natsuki's **Preferences -> Notifications** and tap **Permissions** in Android Notifications settings to grant usage access.
+</div>
 
----
+<a name="english"></a>
 
-## Installation
+# <img src="docs/flags/us.svg" width="36" alt=""> English
 
-1. Copy the `Android Notifications` folder into the `game/submods/` folder of your Just Natsuki installation.
-   - On Android the folder is `Internal storage/Just Natsuki/game/submods/`.
-   - On PC it is `DDLC/game/submods/`.
-2. It has to end up like this:
-   ```text
-   game/submods/Android Notifications/
-   ├── android_notifications.rpy            (submod logic, settings UI, and hooks)
-   ├── android_notifications_messages.rpy   (Natsuki tsundere messages across all 9 tiers)
-   ├── notif/                               (Natsuki's 512x512 notification avatars, PNG)
-   └── tl/
-       └── spanish/
-           └── android_notifications_es.rpy (Latin American Spanish translation)
-   ```
-3. Open the game. In **Extras -> Android Notifications** (or **Notificaciones de Android** in Spanish) you can choose how long Natsuki waits before texting you and toggle optional features.
+Tell Natsuki you're going to study and she may check in later. If you see **Reply**, you can write back without opening the game. Come back before the reminder is due and JN cancels it.
 
-The first time it runs, the submod creates a `config.json` file in its folder with your settings. You do not need to edit it by hand.
+## 💌 Messages from Natsuki
 
-### Updating
+| When | What to expect |
+| --- | --- |
+| 📚 After a goodbye | A message timed to your plans. The wording changes across nine affinity levels. |
+| 🎂 On special dates | Birthday wishes, anniversaries, holidays and a reminder for Natsuki’s birthday on July 30. |
+| 💬 While using other apps | At **Affectionate** or higher, Natsuki can react while JN is in a floating window or picture-in-picture. |
 
-- Download or copy the updated `Android Notifications` folder over the existing one, overwriting `.rpy` files (and any updated files in `tl/` and `notif/`). Your settings (`config.json`) are kept.
-- Delete any leftover `.rpyc` files if updating from an incompatible version and restart the game.
+> 🐾 **On TikTok**<br>
+> “Ooh, wait—if you find any funny cat clips, you're totally telling me about them!”
 
-### If something looks wrong
+## 📲 Install and enable
 
-- **The Extras menu does not show "Android Notifications":** Check that `android_notifications.rpy` is directly inside `game/submods/Android Notifications/` (not nested inside an extra duplicate folder or left outside `game/submods/`).
-- **The settings window says notifications only work on Android or that your build lacks support:** You are either running on PC or on a Just Natsuki build without `jn_notifications` (`origin/android`) merged yet.
-- **Duplicate translation error when launching in Spanish:** Make sure `android_notifications_es.rpy` is only located inside `game/submods/Android Notifications/tl/spanish/` and not duplicated outside `tl/spanish/`.
+> [!IMPORTANT]
+> Use the **Android port of Just Natsuki with notification support**. On unsupported builds, the settings are disabled.
 
----
+1. Close Just Natsuki and extract the [release ZIP][zip].
+2. Copy the entire `Android Notifications` folder into `Just Natsuki/game/submods/` in public storage.
+3. Allow Android notifications for JN. In **Preferences → Notifications**, turn on **Reminders**.
+4. Open **Extras → Android Notifications** to adjust delays, holiday messages and follow-ups.
 
-## Settings
+### 📱 App reactions
 
-Open **Extras -> Android Notifications** or, with Submod Updater Plugin installed, **Submods -> Android Notifications -> Settings**. On Android, **Permissions** opens the system usage access settings. Default values:
+Enable **Activity** in JN’s notification preferences and **Extra app reactions** in the submod. Tap **Permissions** to grant JN usage access in Android.
 
-| Setting | Key in `config.json` | Default | Options |
-|---|---|---|---|
-| Going to class | `school_minutes` | 7 h | 3 to 8 h |
-| Studying | `studying_minutes` | 2 h | 30 min to 4 h |
-| Going to work | `work_minutes` | 8 h | 4 to 10 h |
-| Going out | `going_out_minutes` | 30 min | 15 min to 2 h |
-| Going to eat | `eat_minutes` | 25 min | 15 to 60 min |
-| Wake up time | `wake_up_minutes` | 6:00 | 5:00 to 10:00 |
-| Other farewells | `interactive_minutes` | 3 h | 15 min to 3 h |
-| Time between follow-ups | `followup_seconds` | 30 s | 15 s to 3 min |
-| Follow-ups after you reply | `followups_enabled` | on | on / off |
-| Holiday notifications | `holidays_enabled` | on | on / off |
-| Extra app reactions | `app_reactions_enabled` | on | on / off |
+**Monika After Story** · TikTok · YouTube Music · Apple Music · WhatsApp · Telegram · Messenger · Facebook
 
-When you open the game, pending farewell notifications are cancelled. Special dates are only cancelled if it is that very day.
+> [!TIP]
+> To try a reaction, leave JN visible and keep a supported app open for a minute. Each app has its own 15-minute cooldown.
 
-### Test mode (development only)
+## ⏱️ Default times and replies
 
-If you set `"test_mode": true` in `config.json`:
-- minute-based delays count in seconds instead of minutes,
-- wake-up delay (`farewell_option_sleep`, `farewell_night_good_night`) becomes `60` seconds,
-- extended leave delay (`farewell_option_extended_leave`) becomes `120` seconds,
-- extra app cooldown (normally 15 minutes per app) is bypassed.
+| Goodbye | When Natsuki writes | Reply |
+| --- | --- | --- |
+| Class / work | 7 h / 8 h | — |
+| Study | 2 h | Yes |
+| Going out / eating | 30 min / 25 min | — |
+| Sleep | 06:00 local time | — |
+| Chores, games and other activities | 3 h | Yes |
+| Extended leave | 24 h | Yes |
 
-Holiday reminders keep their real dates in both modes.
+> [!NOTE]
+> For other goodbyes, the option to reply depends on affinity. All five Monika After Story reactions support replies. Follow-ups arrive 30 seconds apart by default and keep the original portrait.
 
-It is not shown in the in-game settings screen. **Leave `"test_mode": false` (or remove the edit) for normal use.**
+### 🛠️ Updates and troubleshooting
 
----
+Use the optional [Submod Updater Plugin][updater] or merge the new folder into the existing one.
 
-## How it works (short version)
+> [!CAUTION]
+> Deleting the old folder also deletes `config.json`. Back up this file before a manual update to keep your settings.
 
-- Timed non-interactive notifications (`farewell_option_school`, `farewell_option_work`, `farewell_option_going_out`, `farewell_option_eat`, `farewell_option_sleep`, `farewell_night_good_night`) are scheduled when you leave and open Just Natsuki when tapped.
-- Interactive farewells (`farewell_option_studying`, `farewell_option_chores`, `farewell_option_play`, `farewell_option_misc_activity`, `farewell_option_extended_leave`, plus positive/neutral generic `farewell_*` labels) include a **Reply** button and optional chained follow-up messages.
-- Low-affinity generic farewells (`farewell_upset_distressed_*` and `farewell_broken_ruined_*`) are deliberately non-interactive to fit Natsuki's guarded/upset mood at those tiers.
-- Extended leave (`farewell_option_extended_leave`) schedules a 24-hour check-in ping (`120` seconds in `test_mode`).
-- `alarm=True` is enabled for long absences (class, studying, work, sleep) and special dates so aggressive battery savers (such as MIUI) do not silence notifications while the screen is off.
-- The submod checks for these eight apps every minute through `jn_plugins.registerTimeCheckAction`, with a 15-minute cooldown per app. JN already recognizes Monika After Story (`com.tec.monikaafterstory`). This submod supplies its notification messages.
-- The preferences of this submod are stored in `config.json` rather than `persistent`.
-- When an avatar portrait in `notif/` (`natsuki_normal`, `natsuki_angry`, `natsuki_blushing`, `natsuki_bored`, `natsuki_embarrassed`, `natsuki_rousing`, `natsuki_sad`, `natsuki_wink`) is missing or unreadable, JN falls back cleanly to the app icon.
+**Missing from Extras?** Look for `game/submods/Android Notifications/android_notifications.rpy`. Check for a second nested folder.
 
----
+> [!WARNING]
+> Two copies of the Spanish translation can prevent JN from starting. Keep only `tl/spanish/android_notifications_es.rpy` inside the submod folder.
 
-## Publishing a version (for maintainers)
+<a name="español"></a>
 
-1. Make a zip that contains the `Android Notifications` folder (with `android_notifications.rpy`, `android_notifications_messages.rpy`, `notif/`, and `tl/`; **without** `config.json`, `.rpyc`, `.rpymc`, or `.bak` files).
-2. On GitHub, create a **Release** and attach that zip for manual extraction into `game/submods/`.
+# <img src="docs/flags/es.svg" width="36" alt=""> Español
 
----
+Si te despides para estudiar, puede que Natsuki te escriba un par de horas después. Si aparece **Responder**, puedes contestarle desde la notificación. Si vuelves antes de la hora prevista, JN cancela el aviso.
 
-## Community & Credits
+## 💌 Mensajes de Natsuki
 
-- Adapted for **Just Natsuki** from the original **MAS-AndroidNotifications** architecture by **The Encoders Club** ([The Encoders Club Discord server](https://discord.com/servers/the-encoders-club-1191061790835093564)).
+| Cuándo | Qué puedes recibir |
+| --- | --- |
+| 📚 Después de despedirte | Un mensaje según lo que te fuiste a hacer. El tono cambia a lo largo de los nueve niveles de afinidad. |
+| 🎂 En fechas especiales | Felicitaciones de cumpleaños, mensajes de aniversario y avisos de días festivos. Natsuki también te recuerda su cumpleaños el 30 de julio. |
+| 💬 Al usar otras apps | A partir del nivel **Affectionate**, Natsuki puede reaccionar si tienes JN en una ventana flotante o en modo imagen en imagen. |
 
----
+> 🐾 **Al abrir TikTok**<br>
+> «¡Ooh, espera! ¡Si encuentras videos chistosos de gatitos, me los tienes que contar!»
 
-## License
+## 📲 Instalación y permisos
 
-MIT. Copyright (c) 2026 The Encoders Club.
+> [!IMPORTANT]
+> Necesitas el **port de Just Natsuki para Android con soporte para notificaciones**. En versiones incompatibles, los controles aparecen desactivados.
+
+1. Cierra Just Natsuki y descomprime el [ZIP de la versión 1.0.0][zip].
+2. Copia la carpeta completa `Android Notifications` en `Just Natsuki/game/submods/` del almacenamiento público.
+3. Permite que JN te envíe notificaciones en Android. En **Ajustes → Notificaciones**, activa **Recordatorios**.
+4. Abre **Extras → Notificaciones de Android** para ajustar los tiempos, los avisos de fechas especiales y los mensajes de seguimiento.
+
+### 📱 Reacciones a tus apps
+
+Activa **Actividad** en los ajustes de notificaciones de JN y las reacciones a otras apps en el submod. Pulsa **Permisos** para concederle a JN acceso a los datos de uso en Android.
+
+**Monika After Story** · TikTok · YouTube Music · Apple Music · WhatsApp · Telegram · Messenger · Facebook
+
+> [!TIP]
+> Para probar una reacción, deja JN visible y mantén abierta una app compatible durante un minuto. Cada app tiene su propia espera de 15 minutos entre avisos.
+
+## ⏱️ Tiempos predeterminados y respuestas
+
+| Despedida | Cuándo te escribe | Puedes responder |
+| --- | --- | --- |
+| Clases / trabajo | 7 h / 8 h | — |
+| Estudio | 2 h | Sí |
+| Salir / comer | 30 min / 25 min | — |
+| Dormir | A las 06:00, hora local | — |
+| Tareas domésticas, juegos y otras actividades | 3 h | Sí |
+| Ausencia prolongada | 24 h | Sí |
+
+> [!NOTE]
+> En otras despedidas, la opción de responder depende de la afinidad. Puedes contestar a las cinco reacciones a Monika After Story. Por defecto, los mensajes de seguimiento llegan cada 30 segundos y conservan el retrato inicial.
+
+### 🛠️ Actualizaciones y problemas frecuentes
+
+Usa el [Submod Updater Plugin][updater] o combina la carpeta nueva con la anterior.
+
+> [!CAUTION]
+> Si borras la carpeta anterior, también eliminas `config.json`. Guarda una copia de este archivo antes de actualizar manualmente para conservar tus ajustes.
+
+**¿No aparece en Extras?** Comprueba que exista `game/submods/Android Notifications/android_notifications.rpy` y que no hayas duplicado la carpeta al descomprimir.
+
+> [!WARNING]
+> Dos copias de la traducción pueden impedir que JN se inicie. Dentro del submod, conserva únicamente la copia de `android_notifications_es.rpy` que está en `tl/spanish/`.
+
+<div align="center">
+
+## 💗 The Encoders Club
+
+Unofficial Just Natsuki submod based on [MAS-AndroidNotifications](https://github.com/The-Encoders-Club/MAS-AndroidNotifications).<br>
+Submod no oficial de Just Natsuki adaptado de la versión para MAS.
+
+[💬 Discord][discord] · [📖 Developer notes · Guía técnica](docs/DEVELOPMENT.md) · [📜 GPL-3.0](LICENSE)
+
+</div>
+
+[zip]: https://github.com/The-Encoders-Club/JN-AndroidNotifications/releases/download/v1.0.0/JN-AndroidNotifications-1.0.0.zip
+[updater]: https://github.com/The-Encoders-Club/JN-SubmodUpdaterPlugin
+[discord]: https://discord.gg/v8RzNxeZ5m

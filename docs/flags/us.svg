@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 78">
+  <title>United States</title>
+  <defs><path id="star" fill="white" d="M0-1.7 .4-.5 1.6-.5 .65.2 1 1.4 0 .7 -1 1.4 -.65.2 -1.6-.5 -.4-.5Z"/></defs>
+  <path fill="white" d="M0 0h120v78H0z"/>
+  <path stroke="#b22234" stroke-width="6" d="M0 3h120M0 15h120M0 27h120M0 39h120M0 51h120M0 63h120M0 75h120"/>
+  <path fill="#3c3b6e" d="M0 0h49v42H0z"/>
+  <use href="#star" x="5" y="4"/>
+  <use href="#star" x="13" y="4"/>
+  <use href="#star" x="21" y="4"/>
+  <use href="#star" x="29" y="4"/>
+  <use href="#star" x="37" y="4"/>
+  <use href="#star" x="45" y="4"/>
+  <use href="#star" x="9" y="8"/>
+  <use href="#star" x="17" y="8"/>
+  <use href="#star" x="25" y="8"/>
+  <use href="#star" x="33" y="8"/>
+  <use href="#star" x="41" y="8"/>
+  <use href="#star" x="5" y="12"/>
+  <use href="#star" x="13" y="12"/>
+  <use href="#star" x="21" y="12"/>
+  <use href="#star" x="29" y="12"/>
+  <use href="#star" x="37" y="12"/>
+  <use href="#star" x="45" y="12"/>
+  <use href="#star" x="9" y="16"/>
+  <use href="#star" x="17" y="16"/>
+  <use href="#star" x="25" y="16"/>
+  <use href="#star" x="33" y="16"/>
+  <use href="#star" x="41" y="16"/>
+  <use href="#star" x="5" y="20"/>
+  <use href="#star" x="13" y="20"/>
+  <use href="#star" x="21" y="20"/>
+  <use href="#star" x="29" y="20"/>
+  <use href="#star" x="37" y="20"/>
+  <use href="#star" x="45" y="20"/>
+  <use href="#star" x="9" y="24"/>
+  <use href="#star" x="17" y="24"/>
+  <use href="#star" x="25" y="24"/>
+  <use href="#star" x="33" y="24"/>
+  <use href="#star" x="41" y="24"/>
+  <use href="#star" x="5" y="28"/>
+  <use href="#star" x="13" y="28"/>
+  <use href="#star" x="21" y="28"/>
+  <use href="#star" x="29" y="28"/>
+  <use href="#star" x="37" y="28"/>
+  <use href="#star" x="45" y="28"/>
+  <use href="#star" x="9" y="32"/>
+  <use href="#star" x="17" y="32"/>
+  <use href="#star" x="25" y="32"/>
+  <use href="#star" x="33" y="32"/>
+  <use href="#star" x="41" y="32"/>
+  <use href="#star" x="5" y="36"/>
+  <use href="#star" x="13" y="36"/>
+  <use href="#star" x="21" y="36"/>
+  <use href="#star" x="29" y="36"/>
+  <use href="#star" x="37" y="36"/>
+  <use href="#star" x="45" y="36"/>
+</svg>
